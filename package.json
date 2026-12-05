@@ -1,0 +1,65 @@
+{
+  "name": "pg-sentinel",
+  "version": "0.1.0",
+  "description": "Cron-friendly data sanity checks for Postgres: row-count drift, duplicates, orphan references, null-rate spikes and custom SQL bounds. Exit codes, a Markdown report and Slack / Google Chat webhooks. No daemon.",
+  "license": "MIT",
+  "author": "Daniel Borysenkov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dssbdev/pg-sentinel.git"
+  },
+  "homepage": "https://github.com/dssbdev/pg-sentinel#readme",
+  "bugs": {
+    "url": "https://github.com/dssbdev/pg-sentinel/issues"
+  },
+  "type": "module",
+  "bin": {
+    "pg-sentinel": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/*.test.ts\"",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "data-quality",
+    "monitoring",
+    "cron",
+    "duplicates",
+    "orphans",
+    "supabase",
+    "cli"
+  ],
+  "dependencies": {
+    "pg": "^8.23.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "@electric-sql/pglite-socket": "^0.2.11",
+    "@types/node": "^26.6.3",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.pg-sentinel-state.json
+pg-sentinel-report.md
+*.local.yml
+.env
+docs/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
